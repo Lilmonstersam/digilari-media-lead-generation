@@ -169,7 +169,7 @@ def main():
         """    var wrap = nav.closest('.dlg-sticky');
     return wrap ? (parseFloat(getComputedStyle(wrap).top) || 0) : 0;""",
     ).replace("function setTop(){ nav.style.top = headerBottom() + 'px'; }", "function setTop(){}")
-    schema = next(m.group(0) for m in re.finditer(r'<script type="application/ld\+json">.*?</script>', raw, re.S) if '"Service"' in m.group(0))
+    # Structured data comes from Yoast plus live-export/yoast-schema-snippet.php, not the page HTML
     for child in page.find_all(recursive=False):
         if child.get("data-id"):
             order.append(child["data-id"])
@@ -178,7 +178,7 @@ def main():
         html = fix_links(str(child))
         block = {"html": html, "sticky": "dlg-subnav" in cls}
         if "dlg-mobile-bar" in cls:
-            block["html"] = html + schema + "<script>" + script + "</script>"
+            block["html"] = html + "<script>" + script + "</script>"
         order.append(block)
 
     results = page.find(attrs={"data-id": "64dee34"}).find(class_="dlg-results-panel")
